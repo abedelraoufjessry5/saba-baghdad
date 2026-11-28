@@ -1,6 +1,7 @@
 // POST /api/checkout  - cash-on-delivery order.
-// body: { name, phone, address, zone, notes, items: [{ productId, qty }], key, website }
-// zone: "baghdad" | "provinces" - the delivery fee is added as its own line.
+// body: { name, phone, address, notes, items: [{ productId, qty }], key, website }
+// The delivery fee (one fee for all of Iraq) is added as its own line.
+// A "zone" sent by an older app version is ignored.
 // key: a random id the phone makes per order attempt - sending the same
 // order twice (slow network, double tap, retry after a timeout) returns the
 // first order instead of creating a second one.
@@ -14,7 +15,7 @@ import { limit } from "./_lib/limit.js";
 import { normalizePhone, phoneVariants, cleanText } from "./_lib/text.js";
 import { APP_ORIGIN, catalogDomain } from "./_lib/catalog.js";
 import { activeOffers } from "./_lib/offers.js";
-import { ZONES, deliveryProductId } from "./_lib/delivery.js";
+import { DELIVERY, deliveryProductId } from "./_lib/delivery.js";
 
 // Orders are confirmed straight away so they land in Sales Orders (as the
 // shop did). Set ORDER_AUTO_CONFIRM=false in Vercel to leave them as
@@ -33,8 +34,6 @@ function readOrder(req) {
   if (name.length < 2) throw new HttpError(400, "الاسم مطلوب");
   if (!phone) throw new HttpError(400, "يرجى كتابة رقم موبايل عراقي صحيح، مثل 07701234567");
   if (address.length < 3) throw new HttpError(400, "العنوان مطلوب");
-  const zone = String(b.zone || "");
-  if (!Object.prototype.hasOwnProperty.call(ZONES, zone)) throw new HttpError(400, "اختاروا منطقة التوصيل");
 
   // merge duplicates, clamp quantities
   const qtyById = new Map();
@@ -47,7 +46,7 @@ function readOrder(req) {
   if (!qtyById.size) throw new HttpError(400, "السلة فارغة");
   if (qtyById.size > MAX_LINES) throw new HttpError(400, "عدد المنتجات كبير، يرجى تقسيم الطلب");
   const key = /^[A-Za-z0-9-]{16,64}$/.test(String(b.key || "")) ? "APP-" + b.key : null;
-  return { name, phone, address, zone, notes, qtyById, key };
+  return { name, phone, address, notes, qtyById, key };
 }
 
 async function findOrCreateCustomer({ name, phone, address }, session) {
@@ -145,7 +144,7 @@ export default handler(["POST"], async (req, res) => {
     }),
     origin: APP_ORIGIN
   };
-  const delivery = ZONES[order.zone];
+  const delivery = DELIVERY;
   if (delivery.fee > 0) {
     const productId = await deliveryProductId({ create: true });
     vals.order_line.push([0, 0, { product_id: productId, name: delivery.line, product_uom_qty: 1, price_unit: delivery.fee }]);

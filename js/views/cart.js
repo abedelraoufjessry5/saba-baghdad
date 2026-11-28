@@ -1,7 +1,7 @@
 /* سلتي: items, quantities and the cash-on-delivery order form. */
 import { h, money, normalizePhone, hideOnError } from "../dom.js";
 import { t } from "../i18n.js";
-import { DELIVERY_FEES, KEYS } from "../config.js";
+import { DELIVERY_FEE, KEYS } from "../config.js";
 import { api } from "../api.js";
 import { getCart, setQty, clearCart, getAuth, rememberOrder, onChange, refreshCart, removeFromCart } from "../store.js";
 import { navigate } from "../router.js";
@@ -21,11 +21,16 @@ export { field };
 
 // Delivery fees come from the server (one place to change them); the
 // numbers in config.js show until it answers.
-let fees = { ...DELIVERY_FEES };
-let feesLoaded = null;
-function loadFees() {
-  if (!feesLoaded) feesLoaded = api.delivery().then((d) => { if (d.zones) fees = d.zones; }).catch(() => { feesLoaded = null; });
-  return feesLoaded;
+// One delivery fee for Baghdad and every province.
+let fee = DELIVERY_FEE;
+let feeLoaded = null;
+function loadFee() {
+  if (!feeLoaded) {
+    feeLoaded = api.delivery()
+      .then((d) => { const f = Number(d.fee); if (Number.isFinite(f) && f >= 0) fee = f; })
+      .catch(() => { feeLoaded = null; });
+  }
+  return feeLoaded;
 }
 
 // What was typed in the form survives a repaint, a language switch and a
@@ -40,8 +45,8 @@ function saveDraft(d) {
 // One key per basket: if the answer to "place order" is lost and the
 // customer reloads and taps again, the server sees the same key and returns
 // the first order instead of making a second one.
-function orderKeyFor(items, zone) {
-  const sig = zone + ":" + items.map((i) => i.id + "x" + i.qty).sort().join(",");
+function orderKeyFor(items) {
+  const sig = items.map((i) => i.id + "x" + i.qty).sort().join(",");
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEYS.pending) || "null"); } catch (e) { /* ignore */ }
   // (kept for an hour: the same basket ordered again another day is a new order)
@@ -54,13 +59,8 @@ function orderSent() {
   try { localStorage.removeItem(KEYS.pending); sessionStorage.removeItem(KEYS.draft); } catch (e) { /* ignore */ }
 }
 
-function savedZone() {
-  try { const z = localStorage.getItem(KEYS.zone); return z === "provinces" ? "provinces" : "baghdad"; } catch (e) { return "baghdad"; }
-}
-
 export function cartView() {
   const body = h("div", { class: "pad" });
-  let zone = savedZone(); // most orders are inside Baghdad
   let form = null; // kept across repaints so typed details aren't lost
   let done = false; // order placed: keep the confirmation on screen
   const gone = new Set(); // in the cart but no longer sold
@@ -86,30 +86,21 @@ export function cartView() {
             h("span", null, String(i.qty)),
             h("button", { type: "button", "aria-label": "+", onClick: () => setQty(i.id, i.qty + 1) }, "+"))));
     if (!form) form = orderForm();
-    const fee = fees[zone] || 0;
-    const pickZone = (z) => {
-      zone = z;
-      try { localStorage.setItem(KEYS.zone, z); } catch (e) { /* ignore */ }
-      paint();
-    };
-    body.replaceChildren(
+    body.replaceChildren(...[
       ...rows,
+      // one delivery box: the same fee for Baghdad and every province
       h("div", { class: "zone" },
         h("p", { class: "zone-label" }, t("cart.zone")),
-        h("div", { class: "zone-opts", role: "radiogroup", "aria-label": t("cart.zone") },
-          ["baghdad", "provinces"].map((z) =>
-            h("button", {
-              type: "button", role: "radio", class: "zone-opt press" + (zone === z ? " on" : ""),
-              "aria-checked": String(zone === z), onClick: () => pickZone(z)
-            },
-            h("span", { class: "zn" }, t("zone." + z)),
-            h("span", { class: "zf" }, money(fees[z] || 0)))))),
+        h("div", { class: "zone-one" },
+          h("span", { class: "zn" }, t("zone.all")),
+          h("span", { class: "zf" }, money(fee)))),
       h("div", { class: "totals" },
         h("div", null, h("span", null, t("cart.subtotal")), h("span", null, money(subtotal()))),
-        h("div", null, h("span", null, t("cart.delivery") + " (" + t("zone." + zone) + ")"), h("span", null, money(fee))),
+        h("div", null, h("span", null, t("cart.delivery")), h("span", null, money(fee))),
         h("div", { class: "grand" }, h("span", null, t("cart.total")), h("span", null, money(subtotal() + fee)))),
       gone.size ? h("div", { class: "note err" }, t("cart.goneNote")) : null,
-      form);
+      form
+    ].filter(Boolean)); // (a null would show up as the word "null")
   }
 
   function orderForm() {
@@ -149,18 +140,18 @@ export function cartView() {
       if (gone.size) return fail(t("cart.goneNote"));
       const items = available();
       if (!items.length) return fail(t("cart.empty"));
-      const orderKey = orderKeyFor(items, zone);
+      const orderKey = orderKeyFor(items);
       submit.disabled = true;
       submit.textContent = t("cart.sending");
       try {
         const d = await api.checkout({
-          name, phone, address, zone,
+          name, phone, address,
           notes: el("notes").value.trim(),
           website: el("website").value,
           key: orderKey,
           items: items.map((i) => ({ productId: i.id, qty: i.qty }))
         });
-        rememberOrder({ id: d.orderId, ref: d.ref, token: d.token, at: Date.now(), items, fee: fees[zone] || 0, zone });
+        rememberOrder({ id: d.orderId, ref: d.ref, token: d.token, at: Date.now(), items, fee });
         done = true;
         form = null;
         orderSent();
@@ -192,7 +183,7 @@ export function cartView() {
     paint();
   });
   paint();
-  loadFees().then(() => { if (!done) paint(); });
+  loadFee().then(() => { if (!done) paint(); });
   // today's prices (and what is no longer sold) from the shop
   const ids = getCart().map((i) => i.id);
   if (ids.length) {

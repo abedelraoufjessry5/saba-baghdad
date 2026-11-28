@@ -45,7 +45,7 @@ export function ordersView() {
     total: (o.items || []).reduce((n, i) => n + i.qty * i.price, 0) + (o.fee || 0),
     lines: [
       ...(o.items || []).map((i) => ({ name: i.name, qty: i.qty })),
-      ...(o.fee ? [{ name: t("cart.delivery") + " — " + t("zone." + (o.zone || "baghdad")), qty: 1 }] : [])
+      ...(o.fee ? [{ name: t("cart.delivery"), qty: 1 }] : [])
     ],
     reorder: o.items || []
   }));

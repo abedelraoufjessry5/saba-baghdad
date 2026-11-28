@@ -21,20 +21,20 @@ export const LINKS = {
 
 export const API_BASE = "/api";
 
-// Shown until /api/delivery answers; the real fees are set in api/_lib/delivery.js.
-export const DELIVERY_FEES = { baghdad: 4000, provinces: 5000 };
+// Shown until /api/delivery answers; the real fee is set in api/_lib/delivery.js.
+// One fee for Baghdad and every province.
+export const DELIVERY_FEE = 5000;
 
 // localStorage keys
 export const KEYS = {
   lang: "saba.lang",
   cart: "saba.cart.v1",
   auth: "saba.auth.v2",
-  zone: "saba.zone",
   pending: "saba.pending", // the key of an order being sent (no duplicates after a reload)
   draft: "saba.draft", // name/phone/address typed in the cart, until the order is placed
   orders: "saba.orders.v2",
   legacyOrders: "saba.orders.v1",
-  legacy: ["saba.addr", "saba.auth.v1"] // removed on start-up
+  legacy: ["saba.addr", "saba.auth.v1", "saba.zone"] // removed on start-up
 };
 
 export function whatsappUrl(text) {

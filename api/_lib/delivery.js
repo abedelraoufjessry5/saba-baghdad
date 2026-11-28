@@ -1,16 +1,17 @@
-// Delivery fees - the one place they are set (Baghdad 4,000 / provinces 5,000). The app reads them from
-// /api/delivery, and checkout adds the fee to the order as its own line.
-// Change them here, or in Vercel with DELIVERY_FEE_BAGHDAD / DELIVERY_FEE_PROVINCES.
+// Delivery fee - the one place it is set: 5,000 IQD, the same for Baghdad and
+// every province. The app reads it from /api/delivery, and checkout adds it to
+// the order as its own line. Change it here, or in Vercel with DELIVERY_FEE.
+// (The old DELIVERY_FEE_BAGHDAD / DELIVERY_FEE_PROVINCES settings are no longer used.)
 import { execute, existingFields } from "./odoo.js";
 
 function amount(value, fallback) {
   const n = Number(value);
-  return Number.isFinite(n) && n >= 0 ? n : fallback;
+  return value !== undefined && value !== "" && Number.isFinite(n) && n >= 0 ? n : fallback;
 }
 
-export const ZONES = {
-  baghdad: { fee: amount(process.env.DELIVERY_FEE_BAGHDAD, 4000), line: "أجور التوصيل — بغداد" },
-  provinces: { fee: amount(process.env.DELIVERY_FEE_PROVINCES, 5000), line: "أجور التوصيل — المحافظات" }
+export const DELIVERY = {
+  fee: amount(process.env.DELIVERY_FEE, 5000),
+  line: "أجور التوصيل — بغداد والمحافظات"
 };
 
 // The Odoo product used for the fee line: a service called "أجور التوصيل"
