@@ -40,11 +40,15 @@ start(document.getElementById("app"));
 // brand logos resolve to their Odoo category on the first tap
 setTimeout(() => loadCategories().catch(() => {}), 2500);
 
-/* Odoo live chat ("استشارة"), loaded after the page settles. The loader
-   defines the chat settings and assets_embed.js builds the bubble from them,
-   so the second script must wait for the first. */
+/* Odoo live chat ("استشارة"). The loader defines the chat settings and
+   assets_embed.js builds the bubble from them, so the second script must wait
+   for the first. Each load is 7 requests to Odoo itself, so it only loads for
+   someone who stays and uses the app (20 seconds in, after a tap or scroll),
+   not for every quick visit from an ad. */
+let chatStarted = false;
 function startLiveChat() {
-  if (!LIVECHAT_CHANNEL) return;
+  if (!LIVECHAT_CHANNEL || chatStarted) return;
+  chatStarted = true;
   const loader = document.createElement("script");
   loader.src = ODOO_SITE + "/im_livechat/loader/" + LIVECHAT_CHANNEL;
   loader.onload = () => {
@@ -54,4 +58,15 @@ function startLiveChat() {
   };
   document.head.appendChild(loader);
 }
-setTimeout(startLiveChat, 1200);
+(function chatWhenEngaged() {
+  let waited = false;
+  let used = false;
+  const go = () => { if (waited && used) startLiveChat(); };
+  setTimeout(() => { waited = true; go(); }, 20000);
+  const mark = () => {
+    used = true;
+    ["pointerdown", "keydown", "scroll"].forEach((e) => window.removeEventListener(e, mark, true));
+    go();
+  };
+  ["pointerdown", "keydown", "scroll"].forEach((e) => window.addEventListener(e, mark, { capture: true, passive: true }));
+})();

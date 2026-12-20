@@ -1,7 +1,7 @@
 /* What the app keeps on the device: the cart, the signed-in account and the
    orders placed from this phone. Other parts of the app subscribe with
    onChange() to repaint (e.g. the cart badge). */
-import { KEYS } from "./config.js";
+import { KEYS, odooImage } from "./config.js";
 
 // If the phone refuses storage (private mode, locked-down views), keep
 // things in memory so the cart and "my orders" still work for this visit.
@@ -47,7 +47,7 @@ function cleanItem(i) {
   const id = Number(i && i.id);
   const qty = Math.min(MAX_QTY, Math.max(1, Math.floor(Number(i && i.qty) || 1)));
   if (!id) return null;
-  return { id, name: String(i.name || ""), price: Number(i.price) || 0, image: String(i.image || ""), qty };
+  return { id, name: String(i.name || ""), price: Number(i.price) || 0, image: odooImage(i.image), qty };
 }
 
 let cart = list(KEYS.cart).map(cleanItem).filter(Boolean);

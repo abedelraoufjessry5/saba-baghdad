@@ -90,8 +90,9 @@ export async function existingFields(model, names) {
   return fieldCache.get(key);
 }
 
-// Public image of a published product - loaded by the phone straight from
-// Odoo, never passed through here as base64.
+// Public image of a published product. The phone loads it through
+// /api/img, which keeps it on Vercel's CDN, so a busy day (an ad running)
+// doesn't send every visitor's photos to Odoo. Never passed as base64.
 export function imageUrl(model, id, field = "image_1024") {
-  return `${config().url}/web/image/${model}/${id}/${field}`;
+  return `/api/img?p=${model}/${id}/${field}`;
 }

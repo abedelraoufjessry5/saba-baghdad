@@ -21,6 +21,14 @@ export const LINKS = {
 
 export const API_BASE = "/api";
 
+// Odoo photo links saved before /api/img existed (old carts) -> the cached
+// route, so they don't go to Odoo on every open either.
+export function odooImage(url) {
+  const s = String(url || "");
+  const prefix = ODOO_SITE + "/web/image/";
+  return s.startsWith(prefix) ? "/api/img?p=" + s.slice(prefix.length) : s;
+}
+
 // Shown until /api/delivery answers; the real fee is set in api/_lib/delivery.js.
 // One fee for Baghdad and every province.
 export const DELIVERY_FEE = 5000;

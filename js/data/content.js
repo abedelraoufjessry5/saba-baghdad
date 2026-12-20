@@ -438,31 +438,31 @@ export const CATEGORIES = [
       {
         "id": "foot-cream",
         "name": {"ar": "كريم قدم", "en": "Foot cream", "ku": "کرێمی پێ"},
-        "image": "https://saba-baghdad.odoo.com/web/image/7791-efa132b4/128701.webp",
+        "image": "/api/img?p=7791-efa132b4/128701.webp",
         "set": "foot-cream"
       },
       {
         "id": "heel-cracks",
         "name": {"ar": "تشققات الكعب", "en": "Cracked heels", "ku": "درزی پاژنە"},
-        "image": "https://saba-baghdad.odoo.com/web/image/7792-545ac3f6/woman-cracked-heels-with-white-background-foot-healthy-concept.webp",
+        "image": "/api/img?p=7792-545ac3f6/woman-cracked-heels-with-white-background-foot-healthy-concept.webp",
         "set": "heel-cracks"
       },
       {
         "id": "dead-skin",
         "name": {"ar": "الجلد الميت ومسمار القدم", "en": "Dead skin & corns", "ku": "پێستی مردوو و بزمارەی پێ"},
-        "image": "https://saba-baghdad.odoo.com/web/image/7791-efa132b4/128701.webp",
+        "image": "/api/img?p=7791-efa132b4/128701.webp",
         "set": "dead-skin"
       },
       {
         "id": "foot-odor",
         "name": {"ar": "رائحة وتعرق القدم", "en": "Foot odor & sweat", "ku": "بۆن و ئارەقی پێ"},
-        "image": "https://saba-baghdad.odoo.com/web/image/7789-47e8f03b/92672761_10004424.webp",
+        "image": "/api/img?p=7789-47e8f03b/92672761_10004424.webp",
         "set": "foot-odor"
       },
       {
         "id": "foot-insoles",
         "name": {"ar": "دبانات ومساند القدم", "en": "Insoles & foot supports", "ku": "ناوپێڵاو و پشتگیری پێ"},
-        "image": "https://saba-baghdad.odoo.com/web/image/7793-f21ee788/acupressure-big-toe-pad-foot-reflexology-session.webp",
+        "image": "/api/img?p=7793-f21ee788/acupressure-big-toe-pad-foot-reflexology-session.webp",
         "set": "foot-insoles"
       }
     ]
@@ -476,7 +476,7 @@ export const CATEGORIES = [
       {
         "id": "aftershave",
         "name": {"ar": "الحلاقة وما بعد الحلاقة", "en": "Shaving & aftershave", "ku": "تاشین و دوای تاشین"},
-        "image": "https://saba-baghdad.odoo.com/web/image/7812-ab96ed87/2148883824.webp",
+        "image": "/api/img?p=7812-ab96ed87/2148883824.webp",
         "set": "aftershave"
       },
       {
@@ -879,7 +879,7 @@ export const TRENDING = [
     "name": "COSRX Advanced Snail 96 Mucin Essence — خلاصة الحلزون ٩٦",
     "price": 16000,
     "badge": "جديد",
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/165/image_512"
+    "image": "/api/img?p=product.template/165/image_512"
   },
   {
     "id": 1914,
@@ -888,7 +888,7 @@ export const TRENDING = [
     "name": "SKIN1004 Madagascar Centella Ampoule 55ml — أمبول السنتيلا",
     "price": 22500,
     "badge": "الأكثر مبيعاً",
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/1914/image_512"
+    "image": "/api/img?p=product.template/1914/image_512"
   },
   {
     "id": 171,
@@ -897,7 +897,7 @@ export const TRENDING = [
     "name": "Anua Heartleaf Pore Control Cleansing Oil — زيت منظف للمسام",
     "price": 25000,
     "badge": "كوري",
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/171/image_512"
+    "image": "/api/img?p=product.template/171/image_512"
   },
   {
     "id": 1697,
@@ -906,7 +906,7 @@ export const TRENDING = [
     "name": "Beauty of Joseon Relief Sun SPF50+ — واقي شمس الأرز",
     "price": 22000,
     "badge": "الأكثر مبيعاً",
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/1697/image_512"
+    "image": "/api/img?p=product.template/1697/image_512"
   },
   {
     "id": 1733,
@@ -915,7 +915,7 @@ export const TRENDING = [
     "name": "Medicube Glutathione Glow Serum — سيروم الجلوتاثيون للإشراقة",
     "price": 26000,
     "badge": "جديد",
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/1733/image_512"
+    "image": "/api/img?p=product.template/1733/image_512"
   },
   {
     "id": 1808,
@@ -924,7 +924,7 @@ export const TRENDING = [
     "name": "SOME BY MI 30 Days Miracle Serum — سيروم للبشرة المعرضة للحبوب",
     "price": 24000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/1808/image_512"
+    "image": "/api/img?p=product.template/1808/image_512"
   },
   {
     "id": 209,
@@ -933,7 +933,7 @@ export const TRENDING = [
     "name": "TOCOBO Bio Watery Sun Cream SPF50 — واقي شمس بقوام مائي",
     "price": 26000,
     "badge": "كوري",
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/209/image_512"
+    "image": "/api/img?p=product.template/209/image_512"
   },
   {
     "id": 1701,
@@ -942,7 +942,7 @@ export const TRENDING = [
     "name": "EQQUALBERRY Vitamin Illuminating Serum — سيروم الفيتامينات",
     "price": 27000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/1701/image_512"
+    "image": "/api/img?p=product.template/1701/image_512"
   },
   {
     "id": 174,
@@ -951,7 +951,7 @@ export const TRENDING = [
     "name": "Anua Niacinamide 10% + TXA 4% Serum — سيروم النياسيناميد",
     "price": 27000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/174/image_512"
+    "image": "/api/img?p=product.template/174/image_512"
   },
   {
     "id": 1956,
@@ -960,7 +960,7 @@ export const TRENDING = [
     "name": "SKIN1004 Hyalu-Cica Water-Fit Sun Serum SPF50+ — واقي شمس سيروم",
     "price": 21500,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/1956/image_512"
+    "image": "/api/img?p=product.template/1956/image_512"
   },
   {
     "id": 1714,
@@ -969,7 +969,7 @@ export const TRENDING = [
     "name": "Medicube PDRN Pink Collagen Exosome Shot — سيروم الكولاجين",
     "price": 25000,
     "badge": "جديد",
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/1714/image_512"
+    "image": "/api/img?p=product.template/1714/image_512"
   },
   {
     "id": 1694,
@@ -978,7 +978,7 @@ export const TRENDING = [
     "name": "Beauty of Joseon Glow Deep Serum — سيروم الأرز والألفا أربوتين",
     "price": 20000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/1694/image_512"
+    "image": "/api/img?p=product.template/1694/image_512"
   },
   {
     "id": 164,
@@ -987,7 +987,7 @@ export const TRENDING = [
     "name": "COSRX The Niacinamide 15 Serum — سيروم النياسيناميد ١٥٪",
     "price": 21000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/164/image_512"
+    "image": "/api/img?p=product.template/164/image_512"
   },
   {
     "id": 1793,
@@ -996,7 +996,7 @@ export const TRENDING = [
     "name": "SOME BY MI 30 Days Miracle Toner — تونر للبشرة المعرضة للحبوب",
     "price": 19000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/1793/image_512"
+    "image": "/api/img?p=product.template/1793/image_512"
   },
   {
     "id": 207,
@@ -1005,7 +1005,7 @@ export const TRENDING = [
     "name": "TOCOBO Cica Cooling Sun Stick SPF50+ — واقي شمس ستيك",
     "price": 21000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/207/image_512"
+    "image": "/api/img?p=product.template/207/image_512"
   },
   {
     "id": 1773,
@@ -1014,7 +1014,7 @@ export const TRENDING = [
     "name": "EQQUALBERRY Swimming Pool Ampoule — أمبول مرطب",
     "price": 27000,
     "badge": "كوري",
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/1773/image_512"
+    "image": "/api/img?p=product.template/1773/image_512"
   },
   {
     "id": 3465,
@@ -1023,7 +1023,7 @@ export const TRENDING = [
     "name": "Centellian24 Madeca Cream Time Reverse — كريم ماديكا",
     "price": 20000,
     "badge": "كوري",
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/3465/image_512"
+    "image": "/api/img?p=product.template/3465/image_512"
   },
   {
     "id": 1749,
@@ -1032,7 +1032,7 @@ export const TRENDING = [
     "name": "Medicube PDRN Pink Collagen Bubble Serum — سيروم فقاعات الكولاجين",
     "price": 26000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/1749/image_512"
+    "image": "/api/img?p=product.template/1749/image_512"
   },
   {
     "id": 1695,
@@ -1041,7 +1041,7 @@ export const TRENDING = [
     "name": "Beauty of Joseon Light On Serum — سيروم السنتيلا وفيتامين سي",
     "price": 24000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/1695/image_512"
+    "image": "/api/img?p=product.template/1695/image_512"
   }
 ];
 
@@ -1053,7 +1053,7 @@ export const FEATURED = [
     "name": "La Roche-Posay Hyalu B5 — سيروم علاج التجاعيد ٣٠ مل",
     "price": 69000,
     "badge": "الأكثر مبيعاً",
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/25/image_512"
+    "image": "/api/img?p=product.template/25/image_512"
   },
   {
     "id": 11,
@@ -1062,7 +1062,7 @@ export const FEATURED = [
     "name": "Sesderma K-VIT — سيروم الهالات السوداء",
     "price": 50000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/11/image_512"
+    "image": "/api/img?p=product.template/11/image_512"
   },
   {
     "id": 10,
@@ -1071,7 +1071,7 @@ export const FEATURED = [
     "name": "Sesderma SES Vitamin-C — فلويد فيتامين سي للنضارة",
     "price": 44000,
     "badge": "موصى به",
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/10/image_512"
+    "image": "/api/img?p=product.template/10/image_512"
   },
   {
     "id": 16,
@@ -1080,7 +1080,7 @@ export const FEATURED = [
     "name": "BIODERMA Sebium H2O — مايسلر للبشرة الدهنية ٢٥٠ مل",
     "price": 16000,
     "badge": "أرخص سعر",
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/16/image_512"
+    "image": "/api/img?p=product.template/16/image_512"
   },
   {
     "id": 15,
@@ -1089,7 +1089,7 @@ export const FEATURED = [
     "name": "BIODERMA Sébium Pore Refiner — لعلاج المسامات ٣٠ مل",
     "price": 27000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/15/image_512"
+    "image": "/api/img?p=product.template/15/image_512"
   },
   {
     "id": 17,
@@ -1098,7 +1098,7 @@ export const FEATURED = [
     "name": "BIODERMA Sensibio — جل رغوي للبشرة الحساسة ٥٠٠ مل",
     "price": 26000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/17/image_512"
+    "image": "/api/img?p=product.template/17/image_512"
   },
   {
     "id": 18,
@@ -1107,7 +1107,7 @@ export const FEATURED = [
     "name": "BIODERMA Sébium Gel Moussant — غسول للبشرة الدهنية ٥٠٠ مل",
     "price": 25000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/18/image_512"
+    "image": "/api/img?p=product.template/18/image_512"
   },
   {
     "id": 24,
@@ -1116,7 +1116,7 @@ export const FEATURED = [
     "name": "La Roche-Posay Anthelios Kids SPF50+ — واقي شمس للأطفال",
     "price": 39000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/24/image_512"
+    "image": "/api/img?p=product.template/24/image_512"
   },
   {
     "id": 12,
@@ -1125,7 +1125,7 @@ export const FEATURED = [
     "name": "Sesderma Repaskin Dry Touch — واقي شمس دراي تاتش",
     "price": 23000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/12/image_512"
+    "image": "/api/img?p=product.template/12/image_512"
   },
   {
     "id": 9,
@@ -1134,7 +1134,7 @@ export const FEATURED = [
     "name": "Sesderma Silkses — كريم مرطب ومرمم للبشرة",
     "price": 32000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/9/image_512"
+    "image": "/api/img?p=product.template/9/image_512"
   },
   {
     "id": 13,
@@ -1143,7 +1143,7 @@ export const FEATURED = [
     "name": "Sesderma Hidraven — غسول رغوي خالٍ من الصابون",
     "price": 24000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/13/image_512"
+    "image": "/api/img?p=product.template/13/image_512"
   },
   {
     "id": 14,
@@ -1152,7 +1152,7 @@ export const FEATURED = [
     "name": "Sesderma Seskavel Growth — لوشن مضاد لتساقط الشعر",
     "price": 30000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/14/image_512"
+    "image": "/api/img?p=product.template/14/image_512"
   },
   {
     "id": 3361,
@@ -1161,7 +1161,7 @@ export const FEATURED = [
     "name": "SVR Sebiaclear — غسول جل رغوي للبشرة الدهنية ٤٠٠ مل",
     "price": 29000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/3361/image_512"
+    "image": "/api/img?p=product.template/3361/image_512"
   },
   {
     "id": 21,
@@ -1170,7 +1170,7 @@ export const FEATURED = [
     "name": "SVR Topialyse — غسول للبشرة الجافة والحساسة ٤٠٠ مل",
     "price": 28500,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/21/image_512"
+    "image": "/api/img?p=product.template/21/image_512"
   },
   {
     "id": 3369,
@@ -1179,7 +1179,7 @@ export const FEATURED = [
     "name": "SVR Topialyse — زيت منظف للبشرة الجافة والحساسة ٤٠٠ مل",
     "price": 28000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/3369/image_512"
+    "image": "/api/img?p=product.template/3369/image_512"
   },
   {
     "id": 29,
@@ -1188,7 +1188,7 @@ export const FEATURED = [
     "name": "The INKEY List Retinol Serum — سيروم الريتينول ٣٠ مل",
     "price": 23000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/29/image_512"
+    "image": "/api/img?p=product.template/29/image_512"
   },
   {
     "id": 30,
@@ -1197,7 +1197,7 @@ export const FEATURED = [
     "name": "The INKEY List — كريم ريتينول حول العين",
     "price": 30000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/30/image_512"
+    "image": "/api/img?p=product.template/30/image_512"
   },
   {
     "id": 2970,
@@ -1206,7 +1206,7 @@ export const FEATURED = [
     "name": "Rilastil D-Clar — قطرات مركّزة لعلاج التصبّغات",
     "price": 36000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/2970/image_512"
+    "image": "/api/img?p=product.template/2970/image_512"
   },
   {
     "id": 2,
@@ -1215,7 +1215,7 @@ export const FEATURED = [
     "name": "Foltène Pharma — شامبو نسائي لتقوية الشعر",
     "price": 22000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/2/image_512"
+    "image": "/api/img?p=product.template/2/image_512"
   },
   {
     "id": 7,
@@ -1224,7 +1224,7 @@ export const FEATURED = [
     "name": "Foltène Pharma — علاج الشعر وفروة الرأس للرجال",
     "price": 45000,
     "badge": null,
-    "image": "https://saba-baghdad.odoo.com/web/image/product.template/7/image_512"
+    "image": "/api/img?p=product.template/7/image_512"
   }
 ];
 

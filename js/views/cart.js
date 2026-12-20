@@ -1,7 +1,7 @@
 /* سلتي: items, quantities and the cash-on-delivery order form. */
 import { h, money, normalizePhone, hideOnError } from "../dom.js";
 import { t } from "../i18n.js";
-import { DELIVERY_FEE, KEYS } from "../config.js";
+import { DELIVERY_FEE, KEYS, whatsappUrl } from "../config.js";
 import { api } from "../api.js";
 import { getCart, setQty, clearCart, getAuth, rememberOrder, onChange, refreshCart, removeFromCart } from "../store.js";
 import { navigate } from "../router.js";
@@ -170,6 +170,24 @@ export function cartView() {
           missing.forEach((id) => gone.add(Number(id)));
           paint();
           err.replaceChildren(h("div", { class: "note err" }, ex.message));
+          return;
+        }
+        // The shop (Odoo) didn't answer - busy or down. Don't lose the
+        // order: offer to send the same order to the pharmacy on WhatsApp.
+        if (!ex.status || ex.status === 429 || ex.status >= 500) {
+          const text = [
+            t("cart.waMsg"),
+            ...items.map((i) => "• " + i.name + " × " + i.qty + " — " + money(i.qty * i.price)),
+            t("cart.delivery") + ": " + money(fee),
+            t("cart.total") + ": " + money(subtotal() + fee),
+            t("cart.name") + ": " + name,
+            t("cart.phone") + ": " + phone,
+            t("cart.address") + ": " + address,
+            el("notes").value.trim() ? t("cart.notes") + ": " + el("notes").value.trim() : ""
+          ].filter(Boolean).join("\n");
+          err.replaceChildren(
+            h("div", { class: "note err" }, t("cart.waFallback")),
+            h("a", { class: "btn", href: whatsappUrl(text) }, t("cart.waSend")));
           return;
         }
         fail(ex.message);
